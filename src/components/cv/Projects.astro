@@ -1,0 +1,45 @@
+---
+import type { Project } from '@/data/cv'
+import type { Lang } from '@/data/i18n'
+
+interface Props {
+  projects: Project[]
+  lang?: Lang
+}
+
+const { projects, lang = 'es' } = Astro.props
+
+const sectionTitle: Record<Lang, string> = {
+  es: 'Proyectos propios',
+  en: 'Independent projects',
+  ca: 'Projectes propis',
+  gl: 'Proxectos propios'
+}
+
+const techLabel: Record<Lang, string> = { es: 'Tecnologías', en: 'Tech', ca: 'Tecnologies', gl: 'Tecnoloxías' }
+
+const linkText = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+---
+
+<section class="print-section mb-8">
+  <h3 class="print-title text-sm font-semibold text-[--color-accent-violet] print:text-black mb-4 uppercase tracking-wider font-mono">
+    {sectionTitle[lang]}
+  </h3>
+
+  <ul class="space-y-1.5">
+    {projects.map((project) => {
+      const link = project.demo ?? project.github
+      const showLink = link && linkText(link) !== project.name
+      return (
+        <li class="text-sm text-[--color-text] print:text-gray-800 flex items-start gap-2 font-sans">
+          <span class="text-[--color-accent-purple] print-accent print:font-bold shrink-0" aria-hidden="true">•</span>
+          <span>
+            <span class="font-semibold text-[--color-text-bright] print:text-black">{project.name}</span>{showLink && <span class="text-[--color-text-muted] print:text-gray-500 font-mono text-xs"> ({linkText(link)})</span>}{': '}
+            {project.description[lang]}{' '}
+            <span class="text-xs text-[--color-text-muted] print:text-gray-500 font-mono">{techLabel[lang]}: {project.technologies.join(' · ')}</span>
+          </span>
+        </li>
+      )
+    })}
+  </ul>
+</section>

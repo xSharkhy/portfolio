@@ -1,14 +1,18 @@
 ---
-import type { SkillCategory } from '@/data/cv'
+import type { SkillCategory, SpokenLanguage } from '@/data/cv'
 import type { Lang } from '@/data/i18n'
 import { t } from '@/data/i18n'
 
 interface Props {
   categories: SkillCategory[]
+  /** Spoken languages, rendered as the last line to keep the CV on one page */
+  languages?: SpokenLanguage[]
   lang?: Lang
 }
 
-const { categories, lang = 'es' } = Astro.props
+const { categories, languages = [], lang = 'es' } = Astro.props
+
+const languagesLabel: Record<Lang, string> = { es: 'idiomas', en: 'languages', ca: 'idiomes', gl: 'idiomas' }
 ---
 
 <section class="print-section mb-8">
@@ -22,5 +26,10 @@ const { categories, lang = 'es' } = Astro.props
         <span class="text-[--color-accent-primary] print:text-black print:font-semibold">{category.label[lang]}:</span> {category.items.join(' · ')}
       </p>
     ))}
+    {languages.length > 0 && (
+      <p class="text-sm text-[--color-text] print:text-gray-900 font-mono">
+        <span class="text-[--color-accent-primary] print:text-black print:font-semibold">{languagesLabel[lang]}:</span> {languages.map((l) => `${l.name[lang]} (${l.level[lang]})`).join(' · ')}
+      </p>
+    )}
   </div>
 </section>

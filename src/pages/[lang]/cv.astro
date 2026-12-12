@@ -3,10 +3,10 @@ import CVLayout from '@/layouts/CVLayout.astro'
 import Header from '@/components/cv/Header.astro'
 import Experience from '@/components/cv/Experience.astro'
 import Education from '@/components/cv/Education.astro'
+import Projects from '@/components/cv/Projects.astro'
 import Skills from '@/components/cv/Skills.astro'
-import Languages from '@/components/cv/Languages.astro'
 
-import { getBasics, getExperiences, getEducation, skillCategories, spokenLanguages, getSiteTitle, getSiteDescription } from '@/data/cv'
+import { getBasics, getExperiences, getEducation, projects, skillCategories, spokenLanguages, getSiteTitle, getSiteDescription } from '@/data/cv'
 import { languages } from '@/data/i18n'
 import type { Lang } from '@/data/i18n'
 
@@ -34,13 +34,13 @@ const description = getSiteDescription(lang)
     <!-- Main content: Experience & Education -->
     <div class="md:col-span-2">
       <Experience experiences={experiences} lang={lang} />
+      <Projects projects={projects} lang={lang} />
       <Education education={education} lang={lang} />
     </div>
 
     <!-- Sidebar: Skills & Languages -->
     <div class="cv-sidebar">
-      <Skills categories={skillCategories} lang={lang} />
-      <Languages languages={spokenLanguages} lang={lang} />
+      <Skills categories={skillCategories} languages={spokenLanguages} lang={lang} />
     </div>
   </div>
 </CVLayout>

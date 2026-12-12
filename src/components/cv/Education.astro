@@ -30,6 +30,9 @@ function formatPeriod(start: string, end: string | null): string {
           <span class="text-sm text-[--color-text-muted] print:text-gray-600">
             {edu.studyType} · {edu.institution}
           </span>
+          {edu.details && (
+            <span class="basis-full text-xs text-[--color-text-muted] print:text-gray-600">{edu.details}</span>
+          )}
         </div>
         <span class="text-xs text-[--color-text-muted] print:text-gray-500 font-mono shrink-0">
           <span class="text-[--color-border-highlight] print:text-gray-300" aria-hidden="true">&nbsp;|&nbsp;</span>{edu.status ?? formatPeriod(edu.startDate, edu.endDate)}

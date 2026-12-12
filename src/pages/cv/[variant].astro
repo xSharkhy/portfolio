@@ -3,8 +3,8 @@ import CVLayout from '@/layouts/CVLayout.astro'
 import Header from '@/components/cv/Header.astro'
 import Experience from '@/components/cv/Experience.astro'
 import Education from '@/components/cv/Education.astro'
+import Projects from '@/components/cv/Projects.astro'
 import Skills from '@/components/cv/Skills.astro'
-import Languages from '@/components/cv/Languages.astro'
 
 import { cvVariants } from '@/lib/private-cvs'
 
@@ -28,12 +28,12 @@ const cv = cvVariants[variant as string]
   <div class="cv-grid grid md:grid-cols-3 gap-8 print:gap-3">
     <div class="md:col-span-2">
       <Experience experiences={cv.experiences} lang={cv.lang} />
+      {cv.projects && cv.projects.length > 0 && <Projects projects={cv.projects} lang={cv.lang} />}
       <Education education={cv.education} lang={cv.lang} />
     </div>
 
     <div class="cv-sidebar">
-      <Skills categories={cv.skillCategories} lang={cv.lang} />
-      <Languages languages={cv.languages} lang={cv.lang} />
+      <Skills categories={cv.skillCategories} languages={cv.languages} lang={cv.lang} />
     </div>
   </div>
 </CVLayout>
